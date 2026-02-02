@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hành Trình Thanh Xuân | Khát Vọng & Trưởng Thành</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-pink: #ff758c;
+            --secondary-pink: #ff7eb3;
+            --dark-pink: #de5499;
+            --soft-bg: #fff5f7;
+            --glass: rgba(255, 255, 255, 0.9);
+            --gradient: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+        }
+
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--soft-bg);
+            margin: 0;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* MUSIC PLAYER */
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: var(--glass);
+            padding: 10px 15px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid white;
+        }
+
+        /* HEADER */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            text-align: center;
+        }
+
+        header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(3.5rem, 12vw, 7rem);
+            margin-bottom: 10px;
+            text-shadow: 4px 4px 20px rgba(0,0,0,0.4);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        /* NAV */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 15px;
+            z-index: 999;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        nav a {
+            margin: 0 20px;
+            text-decoration: none;
+            font-weight: 700;
+            color: var(--dark-pink);
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: #ff1493; }
+
+        /* CONTAINER */
+        .container { max-width: 1100px; margin: 0 auto; padding: 60px 20px; }
+
+        section {
+            background: white;
+            margin-bottom: 100px;
+            padding: 80px 60px;
+            border-radius: 50px;
+            box-shadow: 0 30px 60px rgba(255, 117, 140, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        h2 {
+            color: var(--dark-pink);
+            font-size: 3rem;
+            font-family: 'Dancing Script', cursive;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        h3 { color: var(--primary-pink); margin-top: 30px; font-size: 1.5rem; }
+
+        p { line-height: 1.9; font-size: 1.1rem; color: #4a4a4a; text-align: justify; }
+
+        /* EDUCATIONAL CARDS */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: #fffafa;
+            padding: 30px;
+            border-radius: 25px;
+            border-left: 5px solid var(--primary-pink);
+            transition: 0.3s;
+        }
+
+        .card:hover { transform: translateY(-10px); background: white; box-shadow: 0 15px 30px rgba(0,0,0,0.05); }
+
+        .card i { font-size: 2rem; color: var(--primary-pink); margin-bottom: 15px; }
+
+        /* IMAGES */
+        .img-main { width: 100%; height: 450px; object-fit: cover; border-radius: 30px; margin: 30px 0; }
+        
+        .quote-box {
+            background: var(--gradient);
+            color: white;
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin: 40px 0;
+            font-style: italic;
+        }
+
+        /* FORM */
+        form { background: #fff5f7; padding: 50px; border-radius: 40px; }
+        label { font-weight: 700; display: block; margin-bottom: 10px; color: var(--dark-pink); }
+        input, textarea, select {
+            width: 100%; padding: 18px; margin-bottom: 25px; border: 2px solid white;
+            border-radius: 15px; background: white; font-family: inherit; outline: none; transition: 0.3s;
+        }
+        input:focus { border-color: var(--primary-pink); }
+        button {
+            background: var(--gradient); color: white; width: 100%; padding: 20px; border: none;
+            border-radius: 50px; font-size: 1.2rem; font-weight: 800; cursor: pointer;
+            box-shadow: 0 10px 25px rgba(255, 117, 140, 0.4); transition: 0.4s;
+        }
+
+        footer { text-align: center; padding: 80px; background: white; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            section { padding: 40px 20px; }
+            h2 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="music-player">
+        <i class="fas fa-music" style="color: var(--primary-pink);"></i>
+        <audio id="bgMusic" controls style="height: 30px; width: 150px;">
+            <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <header>
+        <h1 data-aos="zoom-in">Ký Ức Thanh Xuân</h1>
+        <p data-aos="fade-up" data-aos-delay="400">Nơi những hoài bão bắt đầu thức giấc</p>
+    </header>
+
+    <nav>
+        <a href="#intro">Giá Trị</a>
+        <a href="#memories">Hành Trình</a>
+        <a href="#dreams">Ước Mơ</a>
+        <a href="#share">Kết Nối</a>
+    </nav>
+
+    <div class="container">
+
+        <section id="intro" data-aos="fade-up">
+            <h2>01. Thanh Xuân Là Bản Bản Hòa Ca Tri Thức</h2>
+            <p>
+                Tuổi học trò không đơn thuần là thời gian trôi qua trên ghế nhà trường, mà là giai đoạn quan trọng nhất để hình thành nhân cách và thế giới quan. Đây là "thời điểm vàng" để chúng ta không chỉ học kiến thức từ sách vở mà còn học cách làm người, cách thấu cảm và cách đối nhân xử thế.
+            </p>
+            <div class="feature-grid">
+                <div class="card" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-book-open"></i>
+                    <h3>Tri Thức Là Nền Tảng</h3>
+                    <p>Mỗi môn học là một cánh cửa mở ra thế giới. Toán học rèn luyện tư duy logic, Văn học nuôi dưỡng tâm hồn, Lịch sử dạy ta lòng biết ơn.</p>
+                </div>
+                <div class="card" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-seedling"></i>
+                    <h3>Rèn Luyện Kỹ Năng</h3>
+                    <p>Kỹ năng giao tiếp, làm việc nhóm và giải quyết vấn đề tại trường học chính là hành trang thực tế nhất cho cuộc đời sau này.</p>
+                </div>
+                <div class="card" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-heart"></i>
+                    <h3>Bồi Đắp Tâm Hồn</h3>
+                    <p>Học cách yêu thương bản thân, tôn trọng sự khác biệt và xây dựng lòng trắc ẩn với cộng đồng xung quanh.</p>
+                </div>
+            </div>
+            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=80" class="img-main" alt="Học sinh vui vẻ">
+        </section>
+
+        <section id="memories" data-aos="fade-up">
+            <h2>02. Những Mảnh Ghép Không Thể Quên</h2>
+            <p>
+                Nhắc đến tuổi học trò là nhắc đến những kỷ niệm đan xen giữa niềm vui và cả những giọt nước mắt của sự nỗ lực. Đó là tiếng trống trường vang vọng, là màu hoa phượng đỏ rực sân trường mỗi khi hè về, và là tà áo trắng tinh khôi của những buổi khai giảng đầy nắng.
+            </p>
+            
+            <h3>Tình thầy trò - Những người đưa đò thầm lặng</h3>
+            <p>Thầy cô không chỉ truyền đạt kiến thức mà còn là những người cha, người mẹ thứ hai, định hướng cho chúng ta khi lạc lối. Sự nghiêm khắc của thầy, lời dặn dò của cô chính là những viên gạch xây nên sự trưởng thành của mỗi người.</p>
+
+            <div class="quote-box">
+                "Thanh xuân giống như một cơn mưa rào. Dù cho bạn từng bị cảm lạnh vì tắm mưa, bạn vẫn muốn được đắm mình trong cơn mưa ấy lần nữa."
+            </div>
+
+            <h3>Tình bạn - Sự gắn kết thuần khiết</h3>
+            <p>Là những buổi cùng nhau ôn thi đến muộn, là ổ bánh mì chia đôi giờ ra chơi, là những bí mật tuổi mới lớn chỉ dám kể cho nhau nghe. Bạn bè chính là tấm gương phản chiếu tốt nhất để chúng ta nhìn lại và hoàn thiện mình.</p>
+            
+            <div class="feature-grid">
+                <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=500&q=80" style="border-radius: 20px; height: 300px; object-fit: cover;">
+                <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=500&q=80" style="border-radius: 20px; height: 300px; object-fit: cover;">
+            </div>
+        </section>
+
+        <section id="dreams" data-aos="fade-up">
+            <h2>03. Viết Tiếp Những Khát Khao</h2>
+            <p>
+                Ước mơ không phải là cái gì đó quá xa vời, nó bắt đầu từ những sở thích nhỏ bé, những mong muốn giản đơn hôm nay. Người có ước mơ là người có tương lai, bởi ước mơ chính là kim chỉ nam giúp bạn không bị mất phương hướng giữa cuộc đời đại lộ.
+            </p>
+
+            <h3>Làm sao để hiện thực hóa ước mơ?</h3>
+            <div class="feature-grid">
+                <div class="card">
+                    <h3>1. Xác định đam mê</h3>
+                    <p>Hãy tự hỏi mình thích gì nhất? Bạn giỏi việc gì? Đừng chạy theo đám đông, hãy lắng nghe tiếng nói của chính mình.</p>
+                </div>
+                <div class="card">
+                    <h3>2. Lập kế hoạch SMART</h3>
+                    <p>Ước mơ cần cụ thể, đo lường được và có thời hạn. Chia nhỏ mục tiêu lớn thành những bước đi nhỏ mỗi ngày.</p>
+                </div>
+                <div class="card">
+                    <h3>3. Kiên trì & Bản lĩnh</h3>
+                    <p>Thất bại chỉ là một điểm dừng chân để bạn học hỏi. Đừng bỏ cuộc khi gặp khó khăn, vì "áp lực tạo nên kim cương".</p>
+                </div>
+            </div>
+
+            <p style="margin-top: 40px; font-weight: 600; color: var(--dark-pink); text-align: center;">
+                "Đừng để ai đánh cắp ước mơ của bạn. Nếu bạn có thể mơ về điều đó, bạn có thể làm được!"
+            </p>
+            <img src="https://images.unsplash.com/photo-1491309055486-24ae511c15c7?auto=format&fit=crop&w=1000&q=80" class="img-main" alt="Sách và tương lai">
+        </section>
+
+        <section id="share" data-aos="zoom-in">
+            <h2>04. Trạm Kết Nối Những Tâm Hồn</h2>
+            <p style="text-align: center;">Hãy để thế giới biết về khát vọng của bạn. Mỗi câu chuyện được chia sẻ là một niềm cảm hứng được lan tỏa.</p>
+            
+            <form>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div>
+                        <label>Họ và tên của bạn:</label>
+                        <input type="text" placeholder="Ví dụ: Nguyễn Thanh Xuân">
+                    </div>
+                    <div>
+                        <label>Bạn đang ở độ tuổi/lớp:</label>
+                        <select>
+                            <option>Lớp 10 - Ngây ngô</option>
+                            <option>Lớp 11 - Trải nghiệm</option>
+                            <option>Lớp 12 - Quyết tâm</option>
+                            <option>Sinh viên - Trưởng thành</option>
+                        </select>
+                    </div>
+                </div>
+
+                <label>Ước mơ lớn nhất đời bạn là gì?</label>
+                <input type="text" placeholder="Ví dụ: Trở thành bác sĩ, đi khắp thế gian...">
+
+                <label>Lời nhắn gửi đến bản thân trong 5 năm tới:</label>
+                <textarea rows="6" placeholder="Hãy viết vài dòng gửi cho chính mình ở tương lai nhé..."></textarea>
+
+                <button type="button" onclick="celebrate(event)">
+                    Gửi Thông Điệp Đến Tương Lai <i class="fas fa-paper-plane" style="margin-left: 10px;"></i>
+                </button>
+            </form>
+        </section>
+
+    </div>
+
+    <footer>
+        <div style="font-size: 2rem; font-family: 'Dancing Script'; color: var(--dark-pink); margin-bottom: 20px;">Thanh Xuân & Ước Mơ</div>
+        <p style="text-align: center; color: #888;">Trang web mang ý nghĩa giáo dục và truyền cảm hứng cho thế hệ trẻ Việt Nam.</p>
+        <div style="margin: 20px 0;">
+            <i class="fab fa-facebook-messenger" style="font-size: 1.5rem; margin: 0 10px; color: var(--primary-pink);"></i>
+            <i class="fab fa-instagram" style="font-size: 1.5rem; margin: 0 10px; color: var(--primary-pink);"></i>
+            <i class="fab fa-youtube" style="font-size: 1.5rem; margin: 0 10px; color: var(--primary-pink);"></i>
+        </div>
+        <p>© 2026 | Sáng tạo bởi nhóm 6 ❤️</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        AOS.init({ duration: 1200, once: true });
+
+        function celebrate(e) {
+            // Hiệu ứng pháo hoa trái tim mạnh hơn
+            var end = Date.now() + (3 * 1000);
+            var colors = ['#ff758c', '#fad0c4', '#ff1493', '#ffffff'];
+
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 70,
+                    origin: { x: 0, y: 0.6 },
+                    colors: colors
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 70,
+                    origin: { x: 1, y: 0.6 },
+                    colors: colors
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+
+            setTimeout(() => {
+                alert("Gửi thành công! Chúc bạn luôn vững tin vào con đường mình đã chọn. Thế giới đang đợi bạn tỏa sáng! ✨");
+            }, 500);
+        }
+    </script>
+</body>
+</html>
